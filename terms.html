@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms of Service — Inhouse Codes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg0: #0c1210; --line: rgba(180, 210, 195, 0.16);
+      --text: #e7f0ea; --muted: #9bb0a5; --accent: #3dba7a; --max: 760px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "DM Sans", sans-serif; color: var(--text); line-height: 1.6;
+      background: radial-gradient(900px 400px at 100% 0%, rgba(61,186,122,.12), transparent 50%), var(--bg0);
+    }
+    a { color: var(--accent); }
+    .wrap { width: min(100% - 2rem, var(--max)); margin: 0 auto; padding: 1.25rem 0 3rem; }
+    header { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
+    .brand { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--text); text-decoration: none; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 1rem; }
+    nav a:hover { color: var(--text); }
+    h1 { font-family: "Space Grotesk", sans-serif; font-size: 2rem; letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+    h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; margin: 1.75rem 0 0.5rem; }
+    p, li { color: var(--muted); }
+    ul { padding-left: 1.2rem; }
+    .meta { font-size: 0.9rem; color: var(--muted); }
+    .ph { color: #f0d78c; font-weight: 600; }
+    .callout {
+      margin: 1rem 0; padding: 0.85rem 1rem; border: 1px solid rgba(212,160,23,.35);
+      background: rgba(212,160,23,.08); border-radius: 8px; color: #f0d78c; font-size: 0.92rem;
+    }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">Inhouse Codes</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <h1>Terms of Service</h1>
+    <p class="meta">Effective date: <span class="ph">[[EFFECTIVE_DATE]]</span> · Last updated: <span class="ph">[[LAST_UPDATED]]</span></p>
+    <div class="callout">Ming must replace every <span class="ph">[[PLACEHOLDER]]</span> before publishing. Draft for an inhouse Discord + Riot tool — not formal legal advice.</div>
+
+    <h2>1. Agreement</h2>
+    <p>These Terms govern <strong style="color:var(--text)">Inhouse Codes</strong> (the “Service”): Discord bot, companion site at https://<span class="ph">[[YOUR_DOMAIN]]</span>, and related backends for League of Legends tournament-code inhouses and Discord-linked stats.</p>
+    <p>Operator: <span class="ph">[[LEGAL_ENTITY_NAME]]</span> · Contact: <span class="ph">[[CONTACT_EMAIL]]</span></p>
+    <p>By inviting the bot, linking an account, or using the website, you agree to these Terms and the Privacy Policy. If you add the bot to a server, you represent you have authority to accept these Terms for that server’s use.</p>
+
+    <h2>2. Third-party platforms</h2>
+    <p>Not endorsed by Riot Games or Discord, Inc. You must also follow Riot Developer Policies, League of Legends terms, Discord terms/bot policies, and your server rules.</p>
+
+    <h2>3. The Service</h2>
+    <p>Subject to availability, the Service may let organizers mint tournament codes near lobby time, post codes and results in Discord, link Discord users to Riot identities, and run leaderboards from tournament-code games we organize. Features may change. Live codes require Riot production Tournament API access.</p>
+
+    <h2>4. Eligibility</h2>
+    <p>You must meet Discord’s and Riot’s minimum age/eligibility requirements for League of Legends in your region.</p>
+
+    <h2>5. Accounts and linking</h2>
+    <p>You are responsible for the Discord and Riot accounts you use, accurate consent choices, and using <code>/riot-unlink</code> when disconnecting. Do not link accounts you do not own.</p>
+
+    <h2>6. Acceptable use</h2>
+    <ul>
+      <li>No API abuse, key sharing, or credential stuffing</li>
+      <li>No republishing others’ private custom history against Riot policy / without opt-in</li>
+      <li>No harassment, cheating, or spam; no spoofing callbacks or breaking one-code-per-match integrity</li>
+      <li>No impersonating Riot, Discord, or Inhouse Codes</li>
+      <li>Operators must not run a public product on a development-only Riot key in violation of Riot policy</li>
+    </ul>
+
+    <h2>7. Organizer responsibilities</h2>
+    <p>Generate codes near real lobby time; one code per match; do not present the bot as an official Riot product; point members to Privacy and Terms.</p>
+
+    <h2>8. Stats and competitive use</h2>
+    <p>Inhouse MMR/leaderboards are community entertainment, not official Riot rankings. Prize events are your responsibility under applicable law and Riot rules.</p>
+
+    <h2>9. Intellectual property</h2>
+    <p>We own Service branding and our software (excluding open-source). Riot and Discord retain their rights. You grant a limited license to display names/content needed to operate requested features.</p>
+
+    <h2>10. Privacy</h2>
+    <p>See https://<span class="ph">[[YOUR_DOMAIN]]</span>/privacy (this preview: <a href="privacy.html">privacy.html</a>).</p>
+
+    <h2>11. Disclaimers</h2>
+    <p>THE SERVICE IS PROVIDED “AS IS” AND “AS AVAILABLE.” We disclaim warranties to the maximum extent permitted by law, including uninterrupted callbacks, Discord uptime, match accuracy, or continued Riot API access.</p>
+
+    <h2>12. Limitation of liability</h2>
+    <p>To the maximum extent permitted by law, <span class="ph">[[LEGAL_ENTITY_NAME]]</span> is not liable for indirect or consequential damages. Total liability will not exceed the greater of amounts you paid us in the prior 12 months or USD $50.</p>
+
+    <h2>13. Indemnity</h2>
+    <p>You will indemnify us against claims from your misuse of the Service, your server’s use of the bot, or violations of these Terms or Riot/Discord policies, except to the extent caused by our willful misconduct.</p>
+
+    <h2>14. Termination</h2>
+    <p>You may stop anytime (remove bot, unlink). We may suspend for policy, legal, or operational reasons including loss of Tournament API access.</p>
+
+    <h2>15. Changes</h2>
+    <p>Updated Terms will be posted at https://<span class="ph">[[YOUR_DOMAIN]]</span>/terms. Continued use after the effective date constitutes acceptance where allowed by law.</p>
+
+    <h2>16. Governing law</h2>
+    <p>Governed by the laws of <span class="ph">[[JURISDICTION]]</span>. Venue: <span class="ph">[[VENUE]]</span>, unless mandatory consumer rules say otherwise.</p>
+
+    <h2>17. Contact</h2>
+    <ul>
+      <li>Operator: <span class="ph">[[LEGAL_ENTITY_NAME]]</span></li>
+      <li>Email: <span class="ph">[[CONTACT_EMAIL]]</span></li>
+      <li>Mailing address: <span class="ph">[[MAILING_ADDRESS]]</span></li>
+    </ul>
+
+    <footer>
+      Inhouse Codes is a third-party community tool. Not endorsed by Riot Games.<br />
+      Canonical draft also lives in the application pack as <code>terms-of-service.md</code>.
+    </footer>
+  </div>
+</body>
+</html>

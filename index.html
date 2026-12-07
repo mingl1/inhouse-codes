@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inhouse Codes — Discord inhouses with Riot tournament codes</title>
+  <meta name="description" content="Discord bot for League of Legends community inhouses: mint tournament codes near lobby time, receive callbacks, tie results to Discord profiles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg0: #0c1210;
+      --bg1: #14201c;
+      --bg2: #1a2b25;
+      --line: rgba(180, 210, 195, 0.16);
+      --text: #e7f0ea;
+      --muted: #9bb0a5;
+      --accent: #3dba7a;
+      --accent-dim: #2a8f5c;
+      --warn: #d4a017;
+      --max: 920px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(61, 186, 122, 0.18), transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, rgba(40, 90, 70, 0.35), transparent 50%),
+        linear-gradient(180deg, var(--bg0), #0a100e 40%, var(--bg0));
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #6fe0a4; }
+
+    .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav { display: flex; flex-wrap: wrap; gap: 0.9rem 1.1rem; font-size: 0.95rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--text); }
+
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+      animation: rise 0.7s ease-out both;
+    }
+
+    .hero h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.75rem;
+      max-width: 14ch;
+    }
+
+    .hero .lede {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 38rem;
+      margin: 0 0 1.5rem;
+    }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #062015; }
+    .btn-primary:hover { background: #6fe0a4; color: #062015; }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--accent-dim); color: var(--text); }
+
+    .note {
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 2.25rem 0;
+      border-top: 1px solid var(--line);
+      animation: rise 0.6s ease-out both;
+    }
+    section:nth-of-type(2) { animation-delay: 0.08s; }
+    section:nth-of-type(3) { animation-delay: 0.12s; }
+    section:nth-of-type(4) { animation-delay: 0.16s; }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+    }
+
+    h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.05rem;
+      margin: 0 0 0.4rem;
+      color: #cfe6d8;
+    }
+
+    .steps {
+      display: grid;
+      gap: 0.85rem;
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+
+    .steps li {
+      position: relative;
+      padding: 1rem 1rem 1rem 3.25rem;
+      background: linear-gradient(135deg, var(--bg2), var(--bg1));
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      transition: border-color 0.2s ease;
+    }
+    .steps li:hover { border-color: rgba(61, 186, 122, 0.45); }
+
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 6px;
+      background: rgba(61, 186, 122, 0.2);
+      color: var(--accent);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .wire {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      background: #070b09;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: #b7cfc2;
+      overflow-x: auto;
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .panel {
+      padding: 1rem 1.1rem;
+      background: rgba(20, 32, 28, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .panel p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+    .status {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 160, 23, 0.4);
+      background: rgba(212, 160, 23, 0.1);
+      color: #f0d78c;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top">Inhouse Codes</a>
+      <nav>
+        <a href="#flow">Flows</a>
+        <a href="#mock">Mockups</a>
+        <a href="#api">Tournament API</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" style="border-top: 0; padding-top: 3rem;">
+        <h1>Inhouse Codes</h1>
+        <p class="lede">
+          A Discord bot for League of Legends community inhouses. Mint a Riot tournament code
+          near lobby time, play the custom, get the official callback, and tie results to linked Discord profiles.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#flow">See user flows</a>
+          <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
+          <a class="btn btn-ghost" href="terms.html">Terms of Service</a>
+        </div>
+        <p class="note">Third-party community tool. Not endorsed by Riot Games. Domain / Discord invite: replace placeholders when you host this page.</p>
+        <div class="status">Application status: seeking production key + Tournament API (tournament-v5). Stub-only today.</div>
+      </section>
+
+      <section id="flow">
+        <h2>User flows</h2>
+        <p style="color: var(--muted); margin-top: 0;">What Riot reviewers should understand about the player experience.</p>
+        <ol class="steps">
+          <li>
+            <h3>Link Discord ↔ Riot</h3>
+            Player runs <code>/riot-link</code>, opens the companion page, connects Riot identity, and chooses whether the bot may show inhouse results in the server.
+          </li>
+          <li>
+            <h3>Create lobby / mint code</h3>
+            Near game time, an organizer runs <code>/inhouse create</code>. The bot mints <strong>one</strong> tournament code and posts it in Discord.
+          </li>
+          <li>
+            <h3>Play</h3>
+            Players join via League Client → Custom → Tournament Code, then play the match.
+          </li>
+          <li>
+            <h3>Callback → stats</h3>
+            Riot POSTs results to our HTTPS callback. We fetch match details and map participants to linked Discord profiles.
+          </li>
+          <li>
+            <h3>Leaderboard</h3>
+            The Discord bot posts a results embed and updates opted-in server leaderboards / MMR-style standings.
+          </li>
+        </ol>
+      </section>
+
+      <section id="mock">
+        <h2>Sample screens (textual mockups)</h2>
+        <div class="grid-2">
+          <div>
+            <h3>Discord — code posted</h3>
+            <div class="wire">Embed: Lobby ready · Scrim #142
+Map: Summoner's Rift · Tournament Draft
+Tournament code: NA1234-TOURNEYCODE
+Join: Client → Custom → Tournament Code
+One code = one match</div>
+          </div>
+          <div>
+            <h3>Discord — results</h3>
+            <div class="wire">Embed: Game complete · BLUE WIN
+@ming  Ahri  12/3/8
+@alex  Sej   2/5/14
+Unlinked players shown as Riot ID
+Season: @ming +18</div>
+          </div>
+        </div>
+        <p class="note">Full wireframes live in the application pack (<code>mockups.md</code>). Replace this static preview with screenshots when available.</p>
+      </section>
+
+      <section id="api">
+        <h2>Why Tournament API</h2>
+        <div class="panel">
+          <p>
+            We <strong>create</strong> the customs. Standard APIs alone cannot mint live tournament codes or receive
+            tournament result callbacks. Production <code>tournament-v5</code> lets us generate codes at lobby time,
+            receive HTTP POST callbacks, and pull <code>match-v5</code> for those games—then associate consented results with Discord profiles.
+          </p>
+          <p style="margin-top: 0.75rem;">
+            We generate codes near event time (not months ahead), use one code per match, respect rate limits / 429 backoff,
+            and publish Privacy + Terms before public use.
+          </p>
+        </div>
+        <div class="grid-2" style="margin-top: 1rem;">
+          <div class="panel">
+            <h3>Audience</h3>
+            <p>Invite-based Discord communities running friend-group / community inhouses. Bursty traffic around lobbies—not a global scrape site.</p>
+          </div>
+          <div class="panel">
+            <h3>Compliance</h3>
+            <p>No public custom-history display without player opt-in. Secrets stay server-side. Clear third-party branding.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="links">
+        <h2>Application links</h2>
+        <div class="cta-row">
+          <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
+          <a class="btn btn-ghost" href="terms.html">Terms of Service</a>
+        </div>
+        <p class="note">
+          Host this folder on HTTPS as your working-site URL for the Riot Developer Portal.
+          Fill <code>[[YOUR_DOMAIN]]</code> / legal placeholders in the markdown sources before treating pages as final.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong style="color: var(--text);">Inhouse Codes</strong> — Discord inhouses · Riot Tournament codes · Discord profile stats.</p>
+      <p>Not affiliated with or endorsed by Riot Games. League of Legends is a trademark of Riot Games, Inc.</p>
+      <p>Contact: [[CONTACT_EMAIL]] · Operator: [[LEGAL_ENTITY_NAME]]</p>
+    </footer>
+  </div>
+</body>
+</html>

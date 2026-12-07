@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Inhouse Codes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg0: #0c1210; --bg1: #14201c; --line: rgba(180, 210, 195, 0.16);
+      --text: #e7f0ea; --muted: #9bb0a5; --accent: #3dba7a; --max: 760px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "DM Sans", sans-serif; color: var(--text); line-height: 1.6;
+      background: radial-gradient(900px 400px at 0% 0%, rgba(61,186,122,.14), transparent 50%), var(--bg0);
+    }
+    a { color: var(--accent); }
+    .wrap { width: min(100% - 2rem, var(--max)); margin: 0 auto; padding: 1.25rem 0 3rem; }
+    header { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
+    .brand { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--text); text-decoration: none; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 1rem; }
+    nav a:hover { color: var(--text); }
+    h1 { font-family: "Space Grotesk", sans-serif; font-size: 2rem; letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+    h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; margin: 1.75rem 0 0.5rem; }
+    h3 { font-size: 1rem; margin: 1rem 0 0.35rem; color: #cfe6d8; }
+    p, li { color: var(--muted); }
+    ul { padding-left: 1.2rem; }
+    .meta { font-size: 0.9rem; color: var(--muted); }
+    .ph { color: #f0d78c; font-weight: 600; }
+    .callout {
+      margin: 1rem 0; padding: 0.85rem 1rem; border: 1px solid rgba(212,160,23,.35);
+      background: rgba(212,160,23,.08); border-radius: 8px; color: #f0d78c; font-size: 0.92rem;
+    }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">Inhouse Codes</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </header>
+
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective date: <span class="ph">[[EFFECTIVE_DATE]]</span> · Last updated: <span class="ph">[[LAST_UPDATED]]</span></p>
+    <div class="callout">Ming must replace every <span class="ph">[[PLACEHOLDER]]</span> before treating this as final or submitting the URL to Riot. Draft for an inhouse Discord + Riot tool — not formal legal advice.</div>
+
+    <h2>1. Who we are</h2>
+    <p><strong style="color:var(--text)">Inhouse Codes</strong> (“Service,” “we,” “us”) is a third-party Discord bot and companion website that helps Discord communities run League of Legends custom inhouses using Riot Games Tournament API tournament codes and associate match results with Discord profiles.</p>
+    <ul>
+      <li>Operator / legal entity: <span class="ph">[[LEGAL_ENTITY_NAME]]</span></li>
+      <li>Contact email: <span class="ph">[[CONTACT_EMAIL]]</span></li>
+      <li>Website: https://<span class="ph">[[YOUR_DOMAIN]]</span></li>
+    </ul>
+    <p>Not endorsed by Riot Games; not affiliated with Discord, Inc. except as a third-party integration.</p>
+
+    <h2>2. Scope</h2>
+    <p>This Policy covers information when you invite or use the Discord bot, visit this site, link a Riot account to Discord through our flows, or play in a custom game created with a tournament code we issued.</p>
+
+    <h2>3. Information we collect</h2>
+    <h3>3.1 Discord data</h3>
+    <p>Discord user ID, username/display name, avatar URL; guild ID/name; organizer role IDs as needed; command/interaction metadata; configured channel IDs. We do not ask for your Discord password.</p>
+    <h3>3.2 Riot / League data</h3>
+    <p>PUUID; Riot ID (gameName#tagLine) and platform/region; tournament/provider/code IDs we create; match IDs and stats for games played on our tournament codes (callbacks + Match APIs). If RSO is enabled later: encrypted OAuth tokens and scoped match data per Riot policy and your consent. We never receive your Riot password.</p>
+    <h3>3.3 Consent data</h3>
+    <p>Link status; opt-in to share inhouse results in a server; unlink timestamps.</p>
+    <h3>3.4 Technical data</h3>
+    <p>Approximate IP, user agent, security/abuse logs, callback delivery logs. We do not sell personal data or use game data for third-party ads.</p>
+
+    <h2>4. How we use information</h2>
+    <p>To mint tournament codes near lobby time; process callbacks and match details; associate participants with linked Discord profiles; power bot stats/leaderboards; enforce permissions; comply with Riot/Discord policies and law; respond to support at <span class="ph">[[CONTACT_EMAIL]]</span>.</p>
+
+    <h2>5. Custom games, opt-in, and public display</h2>
+    <p>Riot policy: third parties must not publicly display a player’s custom match history unless the player specifically opts in to share that data for League of Legends.</p>
+    <p>Our Tournament-path product focuses on games we organize with tournament codes. Server channel posts and leaderboards that identify you by Discord profile require link + share-with-server opt-in. Without share consent, we will not place you on public server leaderboards / named channel posts as a Discord profile. Self-only views may show you your own linked stats. Unlinked players may appear as Riot ID or “Unlinked.”</p>
+
+    <h2>6. Sharing</h2>
+    <p>Shared only as needed with Riot Games (API/callbacks), Discord (bot messages in installed servers), hosting providers (<span class="ph">[[HOSTING_PROVIDERS]]</span>), and authorities when required by law. We do not sell personal information.</p>
+
+    <h2>7. International transfers</h2>
+    <p>Data may be processed in <span class="ph">[[DATA_REGIONS]]</span> and other processor locations.</p>
+
+    <h2>8. Retention</h2>
+    <p>Links until unlink or deletion; match/leaderboard data for seasons or <span class="ph">[[RETENTION_PERIOD]]</span>; security logs typically <span class="ph">[[LOG_RETENTION]]</span>; OAuth tokens until unlink if RSO is used.</p>
+
+    <h2>9. Security</h2>
+    <p>HTTPS for site and callbacks; secrets server-side; sensitive tokens encrypted at rest where used. Contact <span class="ph">[[CONTACT_EMAIL]]</span> if you believe your account was compromised. Never send API keys or passwords in Discord DMs.</p>
+
+    <h2>10. Your choices and rights</h2>
+    <p>Unlink via <code>/riot-unlink</code>; request deletion/help at <span class="ph">[[CONTACT_EMAIL]]</span>; remove the bot or leave the server to stop new guild-scoped processing. Rights may vary by location.</p>
+
+    <h2>11. Children</h2>
+    <p>Intended for users who meet Discord’s and Riot’s minimum age requirements. Contact us if you believe we collected data from someone below those ages.</p>
+
+    <h2>12. Third-party services</h2>
+    <p>Riot Games and Discord process data under their own privacy policies when you use their products.</p>
+
+    <h2>13. Changes</h2>
+    <p>We may update this Policy at https://<span class="ph">[[YOUR_DOMAIN]]</span>/privacy and update the “Last updated” date.</p>
+
+    <h2>14. Contact</h2>
+    <ul>
+      <li>Email: <span class="ph">[[CONTACT_EMAIL]]</span></li>
+      <li>Operator: <span class="ph">[[LEGAL_ENTITY_NAME]]</span></li>
+      <li>Mailing address: <span class="ph">[[MAILING_ADDRESS]]</span></li>
+    </ul>
+
+    <footer>
+      Inhouse Codes uses the Riot Games API and Discord APIs for tournament-code inhouses and consented Discord attribution. Not endorsed by Riot Games.<br />
+      Canonical draft also lives in the application pack as <code>privacy-policy.md</code>.
+    </footer>
+  </div>
+</body>
+</html>
